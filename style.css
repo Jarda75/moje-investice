@@ -77,3 +77,70 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
 .cloud-card{margin-bottom:19px}.cloud-card .placeholder{margin:8px 0 12px}.cloud-card button:disabled{opacity:.45;cursor:not-allowed}.cloud-card .note{margin:12px 0}
 
 .login-page{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}.login-panel{width:min(440px,100%);padding:32px;text-align:center}.login-panel img{display:block;margin:0 auto 16px}.login-panel h1{font-size:30px;margin:0}.login-form{display:grid;text-align:left;gap:8px;margin:24px 0 12px}.login-form input{width:100%;padding:12px;border:1px solid var(--edge);background:var(--surface2);color:var(--ink);border-radius:10px}.login-form button{margin-top:12px}.login-panel .note{overflow-wrap:anywhere}.header-actions{flex-wrap:wrap}
+
+/* TEST 0.15b — phone layout and safe areas */
+.nav-mobile-label{display:none}
+.test-build-label{position:fixed;bottom:0;right:0;background:#79541d;color:white;padding:4px 8px;font-size:11px;z-index:10}
+@media(max-width:600px){
+ html{scroll-padding-bottom:100px;-webkit-text-size-adjust:100%}
+ .app-shell{display:block;min-width:0}
+ .main{width:100%;padding:calc(14px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(100px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+ .sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;align-items:stretch;padding:6px max(5px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px));border-bottom:0;border-top:1px solid var(--edge);background:var(--nav);overflow:visible;z-index:20;box-shadow:0 -4px 24px #0001}
+ .sidebar .brand,.sidebar .nav-section,.sidebar .nav-bottom{display:none}
+ .sidebar .nav-button{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-width:0;min-height:54px;margin:0;padding:5px 1px;gap:4px;font-size:10px;line-height:1.15;text-align:center;border-radius:9px}
+ .sidebar .nav-button svg{width:21px;height:21px}
+ .nav-desktop-label{display:none}.nav-mobile-label{display:block}
+ .topbar{flex-direction:column;align-items:stretch;gap:8px;margin-bottom:16px}
+ .breadcrumb{font-size:12px}
+ .header-actions{justify-content:space-between;gap:5px}
+ .header-actions .avatar{display:none}
+ .header-actions .button{min-height:44px;padding:8px 10px}
+ .icon-button{width:44px;height:44px;flex-shrink:0}
+ .head{align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+ .head h1{font-size:27px}
+ .head .button,.button,.button.tiny,.filterbtn,.pagination button{min-height:44px}
+ .banner{padding:10px 12px;font-size:12px;margin-bottom:14px}
+ .filterbar{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:0 0 5px;margin-bottom:14px;scrollbar-width:thin}
+ .filterbtn{flex-shrink:0;white-space:nowrap;font-size:12px}
+ .cards,.section-grid,.split2{gap:10px}
+ .card{padding:14px;min-width:0;border-radius:14px}
+ .card.table-card{padding:0}
+ .metric .number{font-size:clamp(17px,5vw,24px);white-space:normal;overflow-wrap:anywhere}
+ .card-title{flex-wrap:wrap}
+ .rowline{align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+ .rowline>span,.rowline>b{min-width:0}
+ .rowline>b{text-align:right}
+ .settings-item,.shortcut{flex-wrap:wrap;gap:9px}
+ .settings-item>div,.shortcut>div{min-width:0}
+ .settings-item p,.note{overflow-wrap:anywhere}
+ .market-value{white-space:normal;overflow-wrap:anywhere}
+ .history-ranges{gap:3px}.history-range{min-height:44px;padding:6px 9px}
+ .table-top{padding:14px}
+ .table-top .tagrow{width:100%}
+ .search,.form-grid input,.form-grid select,.login-form input,.settings-item input,textarea{font-size:16px}
+ .table-top .search{min-height:44px}
+ .portfolio-scroll{overflow:visible}
+ .portfolio-table,.portfolio-table tbody{display:block;width:100%;min-width:0}
+ .portfolio-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .portfolio-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:12px 14px;border-top:1px solid var(--edge)}
+ .portfolio-table td{display:block;text-align:left;white-space:normal!important;min-width:0;padding:7px 0;border:0;overflow-wrap:anywhere;font-size:14px;background:transparent!important}
+ .portfolio-table td:nth-child(2){text-align:right}
+ .portfolio-table td:nth-child(1) .ticker{font-size:16px}
+ .portfolio-table td:nth-child(1) small{font-size:12px;max-width:none;white-space:normal}
+ .portfolio-table td:nth-child(n+3):nth-child(-n+8)::before{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-bottom:3px}
+ .portfolio-table td:nth-child(3)::before{content:"Množství"}
+ .portfolio-table td:nth-child(4)::before{content:"Nákup / kus"}
+ .portfolio-table td:nth-child(5)::before{content:"Tržní cena / kus"}
+ .portfolio-table td:nth-child(6)::before{content:"Nákup celkem"}
+ .portfolio-table td:nth-child(7)::before{content:"Zisk / ztráta"}
+ .portfolio-table td:nth-child(8)::before{content:"Dividendy / rok"}
+ .portfolio-table td:nth-child(9),.portfolio-table td[colspan]{grid-column:1/-1}
+ .portfolio-table td:nth-child(9) .button{width:100%}
+ .pagination{padding:10px 12px;flex-wrap:wrap;gap:8px}
+ .modal-backdrop{padding:calc(12px + env(safe-area-inset-top,0px)) 10px calc(12px + env(safe-area-inset-bottom,0px))}
+ .modal{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:16px}
+ .login-page{padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px))}
+ .login-panel{padding:24px}
+ .test-build-label{position:static;display:block;width:max-content;margin:10px auto 0;border-radius:5px}
+}
+@media(max-width:350px){.sidebar{grid-template-columns:repeat(4,minmax(0,1fr))}.sidebar .nav-button{min-height:44px}.main{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}}
