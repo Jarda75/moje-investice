@@ -215,3 +215,6 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
 .breadcrumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .breadcrumb .test-build-label{position:static;display:inline-flex;align-items:center;width:auto;margin:0;padding:3px 8px;border-radius:6px;white-space:nowrap;line-height:1.4;font-size:11px;font-weight:650;letter-spacing:.25px;background:#79541d;color:#fff;z-index:auto}
 @media(max-width:850px){.breadcrumb .test-build-label{margin-left:auto}}
+
+/* TEST 0.15f — history mode and readable chart on mobile */
+.history-mode{margin:0 0 14px;justify-content:flex-start}.history-mode .history-range{flex:0 1 auto;padding:8px 14px}.history-mode .history-range.selected{font-weight:750}
