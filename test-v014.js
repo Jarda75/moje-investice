@@ -137,7 +137,18 @@ function marketValuation(positions,rates,today,getQuote=s=>validateMarketQuote(s
 }
 
 const autoMarket={token:null,rows:new Map(),busy:false,lastAt:0,nextAt:0,round:0,eligible:null,failed:0,message:'Čeká na první načtení.'};
-function usQuoteSymbol(s){return !s?.demo&&typeof s?.ticker==='string'&&/^[A-Z][A-Z0-9-]{0,14}\.US$/i.test(s.ticker)?s.ticker.toUpperCase().slice(0,-3):null}
+function explicitUsSymbol(s){return !s?.demo&&typeof s?.ticker==='string'&&/^[A-Z][A-Z0-9-]{0,14}\.US$/i.test(s.ticker)?s.ticker.toUpperCase().slice(0,-3):null}
+function mappedUsSymbol(s,positions,accounts){
+ const explicit=explicitUsSymbol(s);if(explicit)return explicit;
+ if(!s||s.demo||typeof s.ticker!=='string'||!/^[A-Z][A-Z0-9-]{0,14}$/i.test(s.ticker)||typeof s.name!=='string'||!s.name.trim())return null;
+ const acct=accounts.find(a=>a.id===s.accountId);
+ if(acct?.broker!=='XTB'||acct.currency!=='USD')return null;
+ const sym=s.ticker.toUpperCase(),name=s.name.trim().toLowerCase();
+ const same=positions.filter(p=>explicitUsSymbol(p)===sym&&accounts.some(a=>a.id===p.accountId&&a.broker==='XTB'));
+ if(!same.length||same.some(p=>typeof p.name!=='string'||p.name.trim().toLowerCase()!==name))return null;
+ return sym;
+}
+function usQuoteSymbol(s){return mappedUsSymbol(s,allStocks(),data.accounts)}
 function parseServerMarket(result,now){
  if(!result||!Array.isArray(result.quotes)||result.quotes.length>500||!Number.isInteger(result.eligible)||result.eligible<0||result.eligible>500||!Number.isInteger(result.reserved)||result.reserved<0||result.reserved>6||!Number.isInteger(result.failed)||result.failed<0||result.failed>result.reserved)throw Error('Neplatná odpověď cen.');
  const rows=new Map();
@@ -190,11 +201,12 @@ async function refreshAutoMarket(manual=false){
 }
 function marketRefreshCard(){
  const ss=allStocks(),syms=new Set(ss.map(usQuoteSymbol).filter(Boolean));
+ const matched=ss.filter(s=>usQuoteSymbol(s));
  const active=autoMarket.token===cloud.session?.access_token;
  const rows=active?[...autoMarket.rows].filter(([s])=>syms.has(s)):[];
  const newest=rows.map(([,r])=>r.fetchedAt).sort().at(-1);
  const time=newest?new Date(newest).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'}):'—';
- return '<div id="auto-market-panel" class="card settings-box"><div class="card-title"><div><h2>Automatické tržní ceny</h2><p>Twelve Data · americké tituly s příponou .US · po přihlášení</p></div><button class="button secondary tiny" data-action="refreshAutoMarket" '+(active&&autoMarket.busy?'disabled':'')+'>'+(active&&autoMarket.busy?'Načítám…':'Aktualizovat ceny')+'</button></div><div class="rowline"><span>Pokrytí automatickými cenami</span><b>'+rows.length+' / '+syms.size+' titulů</b></div><div class="rowline"><span>Poslední stažení kotace (Praha)</span><b>'+esc(time)+'</b></div><div class="rowline"><span>Limit serveru</span><b>6 / min · 700 / 24 h</b></div><p class="note" role="status">'+esc(active?autoMarket.message:'Čeká na přihlášení.')+' Aktualizace po dávkách, při otevřené viditelné aplikaci. Ceny nemusí být živé; datum obchodování je u každé kotace. Ceny nejsou zapsány do zálohy portfolia.</p></div>';
+ return '<div id="auto-market-panel" class="card settings-box"><div class="card-title"><div><h2>Automatické tržní ceny</h2><p>Twelve Data · americké tituly a shodné pozice na XTB USD · po přihlášení</p></div><button class="button secondary tiny" data-action="refreshAutoMarket" '+(active&&autoMarket.busy?'disabled':'')+'>'+(active&&autoMarket.busy?'Načítám…':'Aktualizovat ceny')+'</button></div><div class="rowline"><span>Pokrytí automatickými cenami</span><b>'+rows.length+' / '+syms.size+' titulů</b></div><div class="rowline"><span>Pokryté pozice napříč účty</span><b>'+matched.filter(s=>active&&autoMarket.rows.has(usQuoteSymbol(s))).length+' / '+matched.length+'</b></div><div class="rowline"><span>Poslední stažení kotace (Praha)</span><b>'+esc(time)+'</b></div><div class="rowline"><span>Limit serveru</span><b>6 / min · 700 / 24 h</b></div><p class="note" role="status">'+esc(active?autoMarket.message:'Čeká na přihlášení.')+' Aktualizace po dávkách, při otevřené viditelné aplikaci. Ceny nemusí být živé; datum obchodování je u každé kotace. Ceny nejsou zapsány do zálohy portfolia.</p></div>';
 }
 function cachedQuoteFor(s){
  if(!cloud.session||autoMarket.token!==cloud.session.access_token)return null;
