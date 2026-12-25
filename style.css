@@ -240,3 +240,18 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
  .compact-field br{display:none}
  .compact-field>span>small::before{content:" "}
 }
+
+
+/* VIX risk orientation — derived from the displayed saved quote. */
+.vix-dot{display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:var(--vix-color)}
+.vix-status{display:flex;align-items:center;gap:6px;align-self:flex-start;border:1px solid var(--edge);background:var(--surface);color:var(--ink);font-size:11px;font-weight:750;border-radius:7px;padding:4px 7px;margin:2px 0}
+.vix-guide{margin-top:12px;padding:12px;border:1px solid var(--edge);border-radius:11px;background:var(--surface2)}
+.vix-guide-title{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.vix-guide-title b{font-size:13px;color:var(--ink)}.vix-guide-title span{font-size:11px;color:var(--muted)}
+.vix-guide-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.vix-band{display:flex;align-items:flex-start;gap:7px;min-width:0;padding:7px;border:1px solid transparent;border-radius:7px;color:var(--ink)}
+.vix-band .vix-dot{margin-top:3px}.vix-band b,.vix-band span,.vix-band small{display:block;line-height:1.35;overflow-wrap:anywhere}
+.vix-band b{font-size:12px}.vix-band span{font-size:11px;color:var(--muted)}.vix-band small{font-size:10px;font-weight:650;margin-top:3px;color:var(--ink)}
+.vix-band.vix-current{background:var(--surface);border-color:var(--accent)}
+.vix-guide p{font-size:10px;color:var(--muted);margin:7px 0 0}
+@media(max-width:700px){.vix-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
