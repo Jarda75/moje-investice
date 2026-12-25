@@ -279,7 +279,7 @@ async function authRestore(){
 }
 async function authMaintain(){
  if(cloud.busy)return;
- if(cloud.session&&Date.now()>=authDeadline){authForget('Uplynulo 24 hodin. Přihlas se znovu.');render();return}
+ if(cloud.session&&Date.now()>=authDeadline){const raw=readLocal(AUTH_KEY);try{if(JSON.parse(raw)?.marker===authMarker)authRemove()}catch{}authForget('Uplynulo 24 hodin. Přihlas se znovu.');render();return}
  if(cloud.session&&authMarker){const x=authRead();if(!x||x.marker!==authMarker){authForget('Relace byla ukončena v jiném okně.');render();return}}
  if(!cloud.session||Date.now()<authRefreshAt||Date.now()<authRetryAt)return;
  if(!authMarker){authForget('Přihlášení vypršelo. Přihlas se znovu.');render();return}
@@ -368,7 +368,7 @@ document.addEventListener('submit',handleSubmit);
 document.addEventListener('input',e=>{if(e.target.id==='search-stocks'){ui.search=e.target.value;ui.page=0;const start=e.target.selectionStart;render();const i=$('#search-stocks');if(i){i.focus();i.setSelectionRange(start,start)}}});
 document.addEventListener('change',async e=>{if(e.target.id==='quote-file'){const file=e.target.files?.[0];e.target.value='';await quoteImport(file);return;}if(e.target.id==='sort-stocks'){ui.sort=e.target.value;ui.page=0;render();}if(e.target.id==='file-input'){const file=e.target.files?.[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!obj||!Array.isArray(obj.accounts)||!Array.isArray(obj.stocks)||!obj.settings||obj.stocks.length>30000)throw new Error('Neplatná nebo nepodporovaná struktura.');if(!confirm(`Importovat ${obj.stocks.length} pozic a nahradit pracovní data? Předchozí pracovní změny exportuj zvlášť.`))return;data=obj;data.extensions=data.extensions&&typeof data.extensions==='object'?data.extensions:{};data.extensions.orders=Array.isArray(data.extensions.orders)?data.extensions.orders:[];data.extensions.receipts=Array.isArray(data.extensions.receipts)?data.extensions.receipts:[];if(!data.extensions.snapshotDate)data.extensions.snapshotDate='importováno';save();ui.view='overview';ui.account='all';ui.page=0;render();alert('Záloha načtena. Změny je třeba uložit do cloudu.')}catch(err){alert('Import se nezdařil: '+err.message)}}});
 render();
-if(authRead())void cloudRun(authRestore);
+if(authRead())void cloudRun(authRestore);else authRemove();
 setInterval(async()=>{await authMaintain();if(!document.hidden)void refreshAutoMarket();},5000);
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden){await authMaintain();void refreshAutoMarket();}});
 window.addEventListener('storage',e=>{if(e.key===AUTH_KEY||e.key===null)void authMaintain();});
