@@ -156,7 +156,7 @@ function resetAutoMarket(){
 function autoMarketPaint(){
  if(!loaded||!cloud.session||!['overview','portfolio'].includes(ui.view)||document.hidden||$('#modal-overlay')||document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return;
  // Public widget iframes must not be reloaded every minute.
- if(marketOnline&&ui.view==='overview')return;
+ if(marketOnline&&ui.view==='overview'){const panel=$('#auto-market-panel'),value=$('#market-valuation-panel');if(panel)panel.outerHTML=marketRefreshCard();if(value)value.outerHTML=valuationCard(stocks());return;}
  render();
 }
 async function refreshAutoMarket(manual=false){
@@ -164,7 +164,8 @@ async function refreshAutoMarket(manual=false){
  const token=cloud.session.access_token;
  if(autoMarket.token!==token)resetAutoMarket();
  const now=Date.now();
- if(autoMarket.busy||(!manual&&now<autoMarket.nextAt)||(manual&&now-autoMarket.lastAt<65000))return;
+ if(autoMarket.busy||(!manual&&now<autoMarket.nextAt))return;
+ if(manual&&now-autoMarket.lastAt<65000){autoMarket.message='Další ruční požadavek je možný nejdříve za '+Math.ceil((65000-now+autoMarket.lastAt)/1000)+' s.';autoMarketPaint();return;}
  if(manual||autoMarket.round===0)autoMarket.round=0;
  autoMarket.busy=true;autoMarket.lastAt=now;autoMarket.message='Načítám ceny…';
  autoMarketPaint();
@@ -193,7 +194,7 @@ function marketRefreshCard(){
  const rows=active?[...autoMarket.rows].filter(([s])=>syms.has(s)):[];
  const newest=rows.map(([,r])=>r.fetchedAt).sort().at(-1);
  const time=newest?new Date(newest).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'}):'—';
- return '<div class="card settings-box"><div class="card-title"><div><h2>Automatické tržní ceny</h2><p>Twelve Data · americké tituly s příponou .US · po přihlášení</p></div><button class="button secondary tiny" data-action="refreshAutoMarket" '+(active&&autoMarket.busy?'disabled':'')+'>'+(active&&autoMarket.busy?'Načítám…':'Aktualizovat ceny')+'</button></div><div class="rowline"><span>Pokrytí automatickými cenami</span><b>'+rows.length+' / '+syms.size+' titulů</b></div><div class="rowline"><span>Poslední stažení kotace (Praha)</span><b>'+esc(time)+'</b></div><div class="rowline"><span>Limit serveru</span><b>6 / min · 700 / 24 h</b></div><p class="note" role="status">'+esc(active?autoMarket.message:'Čeká na přihlášení.')+' Aktualizace po dávkách, při otevřené viditelné aplikaci. Ceny nemusí být živé; datum obchodování je u každé kotace. Ceny nejsou zapsány do zálohy portfolia.</p></div>';
+ return '<div id="auto-market-panel" class="card settings-box"><div class="card-title"><div><h2>Automatické tržní ceny</h2><p>Twelve Data · americké tituly s příponou .US · po přihlášení</p></div><button class="button secondary tiny" data-action="refreshAutoMarket" '+(active&&autoMarket.busy?'disabled':'')+'>'+(active&&autoMarket.busy?'Načítám…':'Aktualizovat ceny')+'</button></div><div class="rowline"><span>Pokrytí automatickými cenami</span><b>'+rows.length+' / '+syms.size+' titulů</b></div><div class="rowline"><span>Poslední stažení kotace (Praha)</span><b>'+esc(time)+'</b></div><div class="rowline"><span>Limit serveru</span><b>6 / min · 700 / 24 h</b></div><p class="note" role="status">'+esc(active?autoMarket.message:'Čeká na přihlášení.')+' Aktualizace po dávkách, při otevřené viditelné aplikaci. Ceny nemusí být živé; datum obchodování je u každé kotace. Ceny nejsou zapsány do zálohy portfolia.</p></div>';
 }
 function cachedQuoteFor(s){
  if(!cloud.session||autoMarket.token!==cloud.session.access_token)return null;
@@ -203,7 +204,7 @@ function cachedQuoteFor(s){
 
 function quoteToday(){return new Date().toISOString().slice(0,10)}
 function quoteFor(s){let manual=null;try{manual=validateMarketQuote(s.marketQuote,s,quoteToday())}catch{}const q=cachedQuoteFor(s);return q&&(!manual||q.date>=manual.date)?q:manual}
-function valuationCard(ss){const v=marketValuation(ss,{USD:Number(data.settings.usdCzk),EUR:Number(data.settings.eurCzk)},quoteToday(),quoteFor);return '<div class="card settings-box"><div class="card-title"><div><h2>Tržní hodnota akcií a ETF</h2><p>Odděleně od nákupních nákladů · orientační přepočet uloženými kurzy</p></div><button class="button secondary tiny" data-nav="settings">Správa cen</button></div><div class="rowline"><span>'+ (v.complete?'Hodnota evidovaných akcií a ETF':'Dílčí hodnota oceněných pozic')+'</span><b>'+(v.count?money(v.total):'—')+'</b></div><div class="rowline"><span>Pokrytí cenami</span><b>'+v.count+' / '+ss.length+'</b></div><div class="rowline"><span>Nejstarší použitá kotace</span><b>'+esc(v.oldest||'—')+'</b></div><p class="note">Nezahrnuje hotovost ani ostatní majetek. Chybějící ceny nejsou nuly. Údaje z různých dnů nejsou společný denní závěr.</p></div>'}
+function valuationCard(ss){const v=marketValuation(ss,{USD:Number(data.settings.usdCzk),EUR:Number(data.settings.eurCzk)},quoteToday(),quoteFor);return '<div id="market-valuation-panel" class="card settings-box"><div class="card-title"><div><h2>Tržní hodnota akcií a ETF</h2><p>Odděleně od nákupních nákladů · orientační přepočet uloženými kurzy</p></div><button class="button secondary tiny" data-nav="settings">Správa cen</button></div><div class="rowline"><span>'+ (v.complete?'Hodnota evidovaných akcií a ETF':'Dílčí hodnota oceněných pozic')+'</span><b>'+(v.count?money(v.total):'—')+'</b></div><div class="rowline"><span>Pokrytí cenami</span><b>'+v.count+' / '+ss.length+'</b></div><div class="rowline"><span>Nejstarší použitá kotace</span><b>'+esc(v.oldest||'—')+'</b></div><p class="note">Nezahrnuje hotovost ani ostatní majetek. Chybějící ceny nejsou nuly. Údaje z různých dnů nejsou společný denní závěr.</p></div>'}
 function quoteCell(s){const q=quoteFor(s);return q?'<b>'+money(q.price,q.currency,4)+'</b><br><small class="muted">'+esc((q.quoteTime?new Date(q.quoteTime).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'}):q.date)+' · '+q.source)+'</small>':'<span class="muted">—</span>'}
 function quoteImportCard(){return '<div class="card settings-box" style="margin-top:19px"><div class="card-title"><div><h2>Tržní ceny pozic</h2><p>Hromadné načtení ověřených kotací · testovací režim</p></div></div><div class="shortcut"><div><b>Export šablony kotací</b><small>Soukromý soubor s identifikátory a tickery; bez množství a nákupních cen.</small></div><button class="button secondary tiny" data-action="quoteTemplate">Export šablony</button></div><div class="shortcut"><div><b>Import ověřených cen</b><small>JSON s cenou, měnou, datem a zdrojem. Nemění množství ani nákupní ceny.</small></div><input id="quote-file" class="hidden" type="file" accept=".json,application/json"><button class="button secondary tiny" data-action="quoteImport">Import cen</button></div><p class="note">Změny se uloží do cloudu až na výslovný pokyn. Automatické ceny z Twelve Data jsou vedeny samostatně mimo zálohu.</p></div>'}
 function quoteTemplate(){download('moje-investice-sablona-kotaci.json',JSON.stringify(allStocks().map(s=>({positionId:String(s.id),accountId:s.accountId,ticker:s.ticker,price:null,currency:null,date:null,source:null})),null,2))}
