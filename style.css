@@ -210,3 +210,8 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
 }
 
 @media (hover:none) and (pointer:coarse) and (max-width:850px) and (orientation:portrait){.note,.banner{ -webkit-text-size-adjust:100%; } .portfolio-table td small{white-space:normal;overflow-wrap:anywhere}.sidebar .nav-button{min-height:54px}}
+
+/* TEST 0.15e — version is visible in the header on all devices. */
+.breadcrumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.breadcrumb .test-build-label{position:static;display:inline-flex;align-items:center;width:auto;margin:0;padding:3px 8px;border-radius:6px;white-space:nowrap;line-height:1.4;font-size:11px;font-weight:650;letter-spacing:.25px;background:#79541d;color:#fff;z-index:auto}
+@media(max-width:850px){.breadcrumb .test-build-label{margin-left:auto}}
