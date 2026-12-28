@@ -294,15 +294,6 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
 }
 @media(max-width:350px){.sidebar{grid-template-columns:repeat(4,minmax(0,1fr))}.main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}}
 
-/* 0.17c public market widgets */
-.watch-online-tile{min-width:0;display:block;padding:12px}
-.watch-online-tile .market-label,.watch-online-tile .market-detail{display:block}
-.watch-frame-slot{min-height:208px;margin-top:8px;display:flex;flex-direction:column;justify-content:center;min-width:0}
-.watch-mini-frame{width:100%;height:198px;display:block;border:0;background:transparent}
-.watch-stamp{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
-.watch-fallback{margin-top:5px;font-size:12px;border-top:1px solid var(--edge);padding-top:7px}
-.watch-fallback summary{cursor:pointer;color:var(--muted)}
-.watch-sector{min-width:0}
-.watch-sector .market-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
-@media(max-width:600px){.watch-online-tile{padding:8px}.watch-online-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-sector .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-frame-slot{min-height:208px}.market-heading{flex-wrap:wrap}}
-@media(max-width:360px){.watch-online-grid,.watch-sector .market-grid{grid-template-columns:1fr}}
+
+/* Native watch cards 0.17d */
+.watch-native-source{display:block;color:var(--muted);font-size:11px;line-height:1.35;overflow-wrap:anywhere;margin-top:5px}
