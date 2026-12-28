@@ -310,3 +310,18 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
 .watch-percent-value .watch-old{color:#b3873a}
 .watch-percent-name .vix-status{margin:4px 0 0;font-size:10px}
 @media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:850px) and (orientation:portrait){.watch-percent-grid{grid-template-columns:1fr}.watch-percent-row{padding:9px 0}.watch-percent-name b{font-size:14px}.watch-percent-value .market-change{font-size:18px}}
+
+/* TEST 0.17f — top market tiles only; sector rows unchanged */
+.watch-tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px}
+.watch-tile-grid .watch-percent-tile{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;min-height:145px;border:1px solid var(--edge);background:var(--surface2);border-radius:12px;text-decoration:none;color:inherit}
+.watch-percent-tile .market-label{font-size:15px;font-weight:800;line-height:1.22;overflow-wrap:anywhere;max-width:100%}
+.watch-percent-tile .market-detail{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.watch-tile-percent{margin-top:7px;line-height:1.15;font-variant-numeric:tabular-nums}
+.watch-tile-percent .market-change{font-size:clamp(20px,2.4vw,27px);font-weight:800;white-space:nowrap}
+.watch-tile-price{font-size:14px;font-weight:700;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
+.watch-tile-price small{font-size:10px;color:var(--muted)}
+.watch-percent-tile .watch-native-source{margin-top:auto;padding-top:5px;font-size:10px}
+.watch-percent-tile .watch-old{color:#b3873a}
+.watch-percent-tile .vix-status{margin:3px 0 0;max-width:100%;white-space:normal}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:850px) and (orientation:portrait){.watch-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.watch-tile-grid .watch-percent-tile{padding:10px;min-height:137px}.watch-percent-tile .market-label{font-size:13px}.watch-tile-percent .market-change{font-size:clamp(19px,5vw,25px)}}
+@media(max-width:300px){.watch-tile-grid{grid-template-columns:1fr}}
