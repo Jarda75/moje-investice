@@ -1,5 +1,105 @@
 {
   "schema": 1,
-  "checkedAt": 0,
-  "rows": {}
+  "checkedAt": 1798456925989,
+  "rows": {
+    "AMEX:XLP": {
+      "price": 89.01,
+      "change": 0.7242276790766103,
+      "previous": 88.37,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLU": {
+      "price": 43.69,
+      "change": 0.7843137254901875,
+      "previous": 43.35,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLK": {
+      "price": 167.56,
+      "change": 0.44961333253402075,
+      "previous": 166.81,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLY": {
+      "price": 119.01,
+      "change": 0.5236928794661749,
+      "previous": 118.39,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLV": {
+      "price": 181.48,
+      "change": 0.9568313306631058,
+      "previous": 179.76,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLE": {
+      "price": 62.08,
+      "change": 0.8774780630484225,
+      "previous": 61.54,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLF": {
+      "price": 56.1,
+      "change": 1.0446685878962505,
+      "previous": 55.52,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLC": {
+      "price": 118.03,
+      "change": 1.2090550505916624,
+      "previous": 116.62,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLI": {
+      "price": 169.66,
+      "change": 0.6466156492851655,
+      "previous": 168.57,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLB": {
+      "price": 49.73,
+      "change": 0.851754208071374,
+      "previous": 49.31,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    },
+    "AMEX:XLRE": {
+      "price": 45.17,
+      "change": 1.187275985663085,
+      "previous": 44.64,
+      "sessionTime": 1798122600,
+      "fetchedAt": 1798456925989,
+      "currency": "USD",
+      "mode": "streaming"
+    }
+  }
 }
