@@ -297,3 +297,16 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
 
 /* Native watch cards 0.17d */
 .watch-native-source{display:block;color:var(--muted);font-size:11px;line-height:1.35;overflow-wrap:anywhere;margin-top:5px}
+
+/* 0.17e percentage-first market board */
+.watch-percent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.watch-percent-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:10px 0;border-bottom:1px solid var(--edge);text-decoration:none;color:inherit;min-height:56px}
+.watch-percent-name,.watch-percent-value{min-width:0}
+.watch-percent-name{flex:1}
+.watch-percent-name b{font-size:14px;overflow-wrap:anywhere}
+.watch-percent-name small,.watch-percent-value small{display:block;color:var(--muted);font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.watch-percent-value{text-align:right;flex:0 1 50%;font-variant-numeric:tabular-nums}
+.watch-percent-value .market-change{font-weight:800;font-size:19px;white-space:nowrap;display:block}
+.watch-percent-value .watch-old{color:#b3873a}
+.watch-percent-name .vix-status{margin:4px 0 0;font-size:10px}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:850px) and (orientation:portrait){.watch-percent-grid{grid-template-columns:1fr}.watch-percent-row{padding:9px 0}.watch-percent-name b{font-size:14px}.watch-percent-value .market-change{font-size:18px}}
