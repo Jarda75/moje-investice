@@ -1,8 +1,8 @@
 // Static public shell only. Never cache API requests or personal portfolio.
-const CACHE='moje-investice-shell-v017g-watch1';
+const CACHE='moje-investice-shell-v017h-market1';
 const ROOT=new URL('./',self.registration.scope).href;
 const INDEX=new URL('./index.html',ROOT).href;
-const ASSETS=['./','./index.html','./app.js','./style.css','./app.js?v=017g','./style.css?v=017g','./manifest.webmanifest','./ikona.svg','./icon-192.png','./icon-512.png'].map(p=>new URL(p,ROOT).href);
+const ASSETS=['./','./index.html','./app.js','./style.css','./app.js?v=017h','./style.css?v=017g','./manifest.webmanifest','./ikona.svg','./icon-192.png','./icon-512.png'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));
