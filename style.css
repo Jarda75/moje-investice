@@ -332,7 +332,7 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
 .wealth-head small,.wealth-center small,.wealth-center span,.wealth-selection small,.wealth-sub>small,.wealth-goal small{color:var(--muted);font-size:12px}
 .wealth-total{font-size:clamp(28px,5vw,47px);line-height:1.15;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .wealth-head>b{font-size:19px;color:var(--accent)}.wealth-head>b.wealth-negative{color:var(--red)}
-.wealth-allocation{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.65fr);gap:22px;align-items:center}
+.wealth-allocation{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}.wealth-allocation .wealth-list{width:100%;max-width:900px;margin:0 auto}
 .wealth-donut{position:relative;width:min(100%,345px);margin:auto;aspect-ratio:1}
 .wealth-donut svg{display:block;width:100%;height:auto;overflow:visible}
 .wealth-segment{cursor:pointer;transition:opacity .15s,stroke-width .15s}
