@@ -325,3 +325,35 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
 .watch-percent-tile .vix-status{margin:3px 0 0;max-width:100%;white-space:normal}
 @media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:850px) and (orientation:portrait){.watch-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.watch-tile-grid .watch-percent-tile{padding:10px;min-height:137px}.watch-percent-tile .market-label{font-size:13px}.watch-tile-percent .market-change{font-size:clamp(19px,5vw,25px)}}
 @media(max-width:300px){.watch-tile-grid{grid-template-columns:1fr}}
+
+/* 0.17k private wealth overview */
+.wealth-card{margin-bottom:20px;min-width:0}
+.wealth-head{display:flex;flex-direction:column;gap:3px;margin:12px 0 18px}
+.wealth-head small,.wealth-center small,.wealth-center span,.wealth-selection small,.wealth-sub>small,.wealth-goal small{color:var(--muted);font-size:12px}
+.wealth-total{font-size:clamp(28px,5vw,47px);line-height:1.15;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wealth-head>b{font-size:19px;color:var(--accent)}.wealth-head>b.wealth-negative{color:var(--red)}
+.wealth-allocation{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.65fr);gap:22px;align-items:center}
+.wealth-donut{position:relative;width:min(100%,345px);margin:auto;aspect-ratio:1}
+.wealth-donut svg{display:block;width:100%;height:auto;overflow:visible}
+.wealth-segment{cursor:pointer;transition:opacity .15s,stroke-width .15s}
+.wealth-center{position:absolute;inset:23%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;gap:3px}
+.wealth-center strong{font-size:clamp(16px,2.1vw,25px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
+.wealth-list{min-width:0}.wealth-item{border-bottom:1px solid var(--edge)}
+.wealth-item-button{width:100%;border:0;background:transparent;color:var(--ink);display:grid;grid-template-columns:12px minmax(0,1fr) auto 48px;align-items:center;text-align:left;gap:8px;padding:10px 4px;min-height:44px;border-radius:7px}
+.wealth-item-button[aria-pressed=true]{background:var(--accent2)}.wealth-item-button:focus-visible{outline:2px solid var(--accent)}
+.wealth-item-button i{width:10px;height:10px;border-radius:3px}.wealth-item-button span{overflow-wrap:anywhere;font-weight:650}
+.wealth-item-button b,.wealth-item-button small{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.wealth-item-button small{color:var(--muted)}
+.wealth-item details{padding:0 10px 9px 24px;font-size:12px;color:var(--muted)}.wealth-item summary,.wealth-history summary{cursor:pointer;min-height:30px}
+.wealth-xtb-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}.wealth-xtb-row small{display:block}.wealth-xtb-row b{color:var(--ink)}
+.wealth-selection{min-height:44px;padding:9px 12px;background:var(--surface2);border-radius:8px;display:flex;flex-direction:column;justify-content:center;margin-top:12px}
+.wealth-goals,.wealth-income{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.wealth-goal,.wealth-sub{border:1px solid var(--edge);background:var(--surface2);border-radius:12px;padding:14px;min-width:0}
+.wealth-goal>strong,.wealth-income-number{display:block;font-size:clamp(19px,2.5vw,28px);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:5px 0}
+.wealth-track{height:8px;background:var(--edge);border-radius:8px;overflow:hidden;margin:12px 0 2px}.wealth-track i{display:block;background:var(--accent);height:100%}
+.wealth-sub h3{margin:0 0 5px;font-size:16px}.wealth-sub .rowline,.wealth-goal .rowline{gap:10px;padding:8px 0}.wealth-sub .rowline b,.wealth-goal .rowline b{text-align:right}.wealth-sub .note{margin-bottom:0}
+.wealth-history-svg{display:block;width:100%;height:auto;margin:8px 0;color:var(--muted)}.wealth-history-svg text{fill:currentColor;font:12px system-ui}
+.wealth-history{margin-top:8px}.wealth-history .rowline{flex-wrap:wrap}
+@media(max-width:850px){.wealth-allocation{grid-template-columns:1fr;gap:8px}.wealth-donut{width:min(100%,300px)}.wealth-center strong{font-size:clamp(17px,5vw,24px)}}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:850px) and (orientation:portrait){.wealth-goals,.wealth-income{grid-template-columns:1fr}.wealth-item-button{grid-template-columns:10px minmax(0,1fr) auto 39px;font-size:12px;gap:5px}.wealth-card{padding:12px}.wealth-total{font-size:clamp(25px,7vw,38px)}.wealth-sub,.wealth-goal{padding:10px}.wealth-history-svg text{font-size:15px}}
+@media(max-width:340px){.wealth-item-button{grid-template-columns:9px minmax(0,1fr) auto;gap:4px}.wealth-item-button small{grid-column:3}.wealth-center strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.wealth-segment{transition:none}}
