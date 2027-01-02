@@ -357,3 +357,9 @@ body.dark .contrib-track span{background:linear-gradient(90deg,var(--accent),#2a
 @media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:850px) and (orientation:portrait){.wealth-goals,.wealth-income{grid-template-columns:1fr}.wealth-item-button{grid-template-columns:10px minmax(0,1fr) auto 39px;font-size:12px;gap:5px}.wealth-card{padding:12px}.wealth-total{font-size:clamp(25px,7vw,38px)}.wealth-sub,.wealth-goal{padding:10px}.wealth-history-svg text{font-size:15px}}
 @media(max-width:340px){.wealth-item-button{grid-template-columns:9px minmax(0,1fr) auto;gap:4px}.wealth-item-button small{grid-column:3}.wealth-center strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.wealth-segment{transition:none}}
+
+/* TEST 0.17m: read-only presentation; authorization is enforced by database RLS. */
+.reader-label{font-size:12px;font-weight:750;color:var(--accent);white-space:nowrap;padding:6px 9px;border:1px solid var(--edge);border-radius:8px}
+.reader-mode [data-action]:not([data-action="readerReload"]):not([data-action="cloudLogout"]):not([data-action="theme"]):not([data-action="closeModal"]):not([data-action="historyAccounts"]):not([data-action="historyInvestments"]):not([data-action="historyXtb"]):not([data-action="watchRefresh"]):not([data-action="refreshAutoFx"]):not([data-action="historyManage"]),
+.reader-mode [data-nav="settings"],.reader-mode [data-edit-order],.reader-mode [data-goal-stock],.reader-mode [data-history-edit],.reader-mode [data-history-delete],.reader-mode [data-delete-stock],.reader-mode [data-delete-order],.reader-mode [data-future-action="save"],.reader-mode [data-future-delete],.reader-mode #auto-market-panel{display:none!important}
+.reader-mode .header-actions{flex-wrap:wrap}
